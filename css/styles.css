@@ -177,7 +177,7 @@ code {
 }
 
 [data-theme='light'] .brand-accent {
-  color: var(--accent-strong);
+  color: var(--link);
 }
 
 .topbar-actions {
@@ -289,7 +289,7 @@ code {
 }
 
 [data-theme='light'] .panel-num {
-  color: var(--accent-strong);
+  color: var(--link);
 }
 
 .panel-body {
@@ -678,7 +678,7 @@ input[type='color']::-webkit-color-swatch {
   padding: 2px 4px 2px 2px;
 }
 
-.skill-group h3 {
+.skill-group-title {
   margin: 0 0 8px;
   font-size: 0.74rem;
   font-weight: 700;

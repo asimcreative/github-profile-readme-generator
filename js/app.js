@@ -92,7 +92,8 @@ function renderSkills() {
     ...SKILL_GROUPS.map((group) => {
       const section = document.createElement('div');
       section.className = 'skill-group';
-      const h = document.createElement('h3');
+      const h = document.createElement('p');
+      h.className = 'skill-group-title';
       h.textContent = group;
       const chips = document.createElement('div');
       chips.className = 'chips';
