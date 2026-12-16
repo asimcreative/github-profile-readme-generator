@@ -68,7 +68,7 @@ There is no build step. Any static file server works (`python -m http.server`, P
 ### Putting the README on your profile
 
 1. Create a **public** repository named exactly like your GitHub username, for example `octocat/octocat`.
-2. Add a `README.md` to it and paste the generated Markdown (or upload the downloaded file).
+2. Add a `README.md` to it and paste your new Markdown (or upload the downloaded file).
 3. Commit. Your profile page now shows it.
 
 ## Customisation

@@ -93,7 +93,7 @@ test('cleanAttribute keeps safe attributes only', () => {
   assert.equal(cleanAttribute('source', 'srcset', 'javascript:x 1x'), null);
 });
 
-test('a full generated README renders without leaking raw user HTML', () => {
+test('a full README from the builder renders without leaking raw user HTML', () => {
   const md = buildReadme({
     profile: { name: '<img src=x onerror=alert(1)>', title: 'Dev' },
     about: { text: 'Hello **world**', working: 'a [link](https://x.dev)' },
