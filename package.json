@@ -1,0 +1,31 @@
+{
+  "name": "github-profile-readme-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build a beautiful GitHub profile README in your browser. Banners, typing SVG, badges, skill icons, stats cards and a live preview. No build step, no sign-up.",
+  "type": "module",
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/github-profile-readme-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/github-profile-readme-generator.git"
+  },
+  "keywords": [
+    "github-profile",
+    "readme",
+    "readme-generator",
+    "profile-readme",
+    "markdown",
+    "shields",
+    "skill-icons",
+    "vanilla-js"
+  ],
+  "scripts": {
+    "start": "npx serve@latest .",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
