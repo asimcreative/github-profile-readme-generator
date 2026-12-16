@@ -51,11 +51,11 @@ export function renderInline(text) {
   out = escapeHtml(out);
 
   // Images: ![alt](src)
-  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (m, alt, src) =>
+  out = out.replace(/!\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)(?:\s+&quot;[^&]*&quot;)?\)/g, (m, alt, src) =>
     isSafeLink(src) ? keep(`<img src="${src}" alt="${alt}">`) : alt,
   );
   // Links: [text](href)
-  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (m, label, href) =>
+  out = out.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)(?:\s+&quot;[^&]*&quot;)?\)/g, (m, label, href) =>
     isSafeLink(href) ? `<a href="${href}">${label}</a>` : label,
   );
 
@@ -82,7 +82,7 @@ const RE = {
   quote: /^\s{0,3}>\s?(.*)$/,
   fence: /^\s{0,3}(```|~~~)\s*([\w+-]*)\s*$/,
   html: /^\s{0,3}<\/?[a-zA-Z!]/,
-  tableSep: /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/,
+  tableSep: /^(?=.*\|)\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/,
 };
 
 /** Split a table row on pipes that are not escaped. */
