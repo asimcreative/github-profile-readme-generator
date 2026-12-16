@@ -249,11 +249,17 @@ export function cleanUsername(value) {
 
 /** Normalise a self-hosted instance origin, defaulting to the public one. */
 export function cleanOrigin(value, fallback) {
-  const raw = String(value ?? '').trim().replace(/\/+$/, '');
+  const raw = String(value ?? '').trim();
   if (!raw) return fallback;
-  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  let withScheme = raw;
+  if (!/^https?:\/\//i.test(raw)) {
+    // Refuse other schemes (javascript:, data:, a half-typed "https:" ...).
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw) && !/^[^:/]+:\d+/.test(raw)) return fallback;
+    withScheme = `https://${raw}`;
+  }
   try {
     const url = new URL(withScheme);
+    if (!url.hostname) return fallback;
     return `${url.protocol}//${url.host}${url.pathname.replace(/\/+$/, '')}`;
   } catch {
     return fallback;
