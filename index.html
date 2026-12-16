@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Profile README Generator: banners, badges, skill icons and stats</title>
+    <meta
+      name="description"
+      content="Build a beautiful GitHub profile README in minutes. Animated banner, typing intro, social badges, skill icons, stats cards and a featured projects table, with a live preview. Free, open source, no sign-up."
+    />
+    <meta name="author" content="Muhammad Asim Saleem" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6faf9" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="https://asimcreative.github.io/github-profile-readme-generator/" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GitHub Profile README Generator" />
+    <meta
+      property="og:description"
+      content="Banners, typing SVG, badges, skill icons and stats cards with a live preview. Copy or download your README.md."
+    />
+    <meta property="og:url" content="https://asimcreative.github.io/github-profile-readme-generator/" />
+    <meta property="og:image" content="https://asimcreative.github.io/github-profile-readme-generator/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('gprg:theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#editor">Skip to the editor</a>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="GitHub Profile README Generator, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" />
+          <path d="M9 11h8M9 16h14M9 21h10" stroke="#030807" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">Profile README <span class="brand-accent">Generator</span></span>
+      </a>
+
+      <div class="topbar-actions">
+        <label class="sr-only" for="preset">Start from a preset</label>
+        <select id="preset" class="select select-sm">
+          <option value="">Presets…</option>
+        </select>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z" />
+          </svg>
+        </button>
+        <a
+          class="btn btn-ghost btn-sm hide-xs"
+          href="https://github.com/asimcreative/github-profile-readme-generator"
+          rel="noopener"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+          </svg>
+          Star
+        </a>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Make your GitHub profile <span class="grad">stand out</span>.</h1>
+      <p>
+        Fill in the form, watch the README update live, then copy it into your
+        <code>username/username</code> repository. Everything runs in your browser.
+      </p>
+    </section>
+
+    <main class="layout">
+      <section id="editor" class="editor" aria-label="README settings" tabindex="-1">
+        <form id="form" autocomplete="off" novalidate>
+          <!-- Profile -->
+          <details class="panel" open>
+            <summary><span class="panel-num">01</span> Profile</summary>
+            <div class="panel-body grid-2">
+              <div class="field">
+                <label for="f-greeting">Greeting</label>
+                <input id="f-greeting" type="text" data-bind="profile.greeting" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="f-name">Name</label>
+                <input id="f-name" type="text" data-bind="profile.name" maxlength="80" />
+              </div>
+              <div class="field span-2">
+                <label for="f-title">Headline</label>
+                <input id="f-title" type="text" data-bind="profile.title" maxlength="160" />
+              </div>
+              <div class="field span-2">
+                <label for="f-username">GitHub username</label>
+                <input id="f-username" type="text" data-bind="profile.username" maxlength="39" spellcheck="false" aria-describedby="f-username-hint" />
+                <p class="hint" id="f-username-hint">Used for the stats cards and the profile views counter.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- Banner -->
+          <details class="panel" open>
+            <summary><span class="panel-num">02</span> Header banner</summary>
+            <div class="panel-body">
+              <label class="switch">
+                <input type="checkbox" data-bind="banner.enabled" />
+                <span class="switch-ui" aria-hidden="true"></span>
+                Show a capsule-render banner
+              </label>
+              <fieldset class="grid-2" data-depends="banner.enabled">
+                <legend class="sr-only">Banner options</legend>
+                <div class="field">
+                  <label for="f-banner-type">Shape</label>
+                  <select id="f-banner-type" class="select" data-bind="banner.type" data-options="capsuleTypes"></select>
+                </div>
+                <div class="field">
+                  <label for="f-banner-height">Height <output data-for="banner.height"></output></label>
+                  <input id="f-banner-height" type="range" min="80" max="400" step="10" data-bind="banner.height" data-type="number" />
+                </div>
+                <div class="field">
+                  <label for="f-banner-c1">Gradient start</label>
+                  <div class="color-field">
+                    <input id="f-banner-c1" type="color" data-bind="banner.color1" />
+                    <output data-for="banner.color1"></output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-banner-c2">Gradient end</label>
+                  <div class="color-field">
+                    <input id="f-banner-c2" type="color" data-bind="banner.color2" />
+                    <output data-for="banner.color2"></output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-banner-text">Banner text <span class="optional">optional</span></label>
+                  <input id="f-banner-text" type="text" data-bind="banner.text" maxlength="60" />
+                </div>
+                <div class="field">
+                  <label for="f-banner-desc">Banner subtitle <span class="optional">optional</span></label>
+                  <input id="f-banner-desc" type="text" data-bind="banner.desc" maxlength="80" />
+                </div>
+                <div class="field">
+                  <label for="f-banner-font">Text colour</label>
+                  <div class="color-field">
+                    <input id="f-banner-font" type="color" data-bind="banner.fontColor" />
+                    <output data-for="banner.fontColor"></output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-banner-anim">Text animation</label>
+                  <select id="f-banner-anim" class="select" data-bind="banner.animation" data-options="capsuleAnimations"></select>
+                </div>
+                <div class="field span-2">
+                  <label for="f-banner-size">Text size <output data-for="banner.fontSize"></output></label>
+                  <input id="f-banner-size" type="range" min="16" max="90" step="2" data-bind="banner.fontSize" data-type="number" />
+                </div>
+              </fieldset>
+            </div>
+          </details>
+
+          <!-- Typing -->
+          <details class="panel">
+            <summary><span class="panel-num">03</span> Typing intro</summary>
+            <div class="panel-body">
+              <label class="switch">
+                <input type="checkbox" data-bind="typing.enabled" />
+                <span class="switch-ui" aria-hidden="true"></span>
+                Show an animated typing SVG
+              </label>
+              <fieldset class="grid-2" data-depends="typing.enabled">
+                <legend class="sr-only">Typing SVG options</legend>
+                <div class="field span-2">
+                  <label for="f-typing-lines">Lines <span class="optional">one per line</span></label>
+                  <textarea id="f-typing-lines" rows="3" data-bind="typing.lines" data-type="lines"></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-typing-font">Font</label>
+                  <select id="f-typing-font" class="select" data-bind="typing.font" data-options="typingFonts"></select>
+                </div>
+                <div class="field">
+                  <label for="f-typing-color">Colour</label>
+                  <div class="color-field">
+                    <input id="f-typing-color" type="color" data-bind="typing.color" />
+                    <output data-for="typing.color"></output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-typing-size">Font size <output data-for="typing.size"></output></label>
+                  <input id="f-typing-size" type="range" min="12" max="40" data-bind="typing.size" data-type="number" />
+                </div>
+                <div class="field">
+                  <label for="f-typing-width">Width <output data-for="typing.width"></output></label>
+                  <input id="f-typing-width" type="range" min="300" max="1000" step="20" data-bind="typing.width" data-type="number" />
+                </div>
+                <label class="check span-2">
+                  <input type="checkbox" data-bind="typing.center" />
+                  Centre the text
+                </label>
+              </fieldset>
+            </div>
+          </details>
+
+          <!-- Socials -->
+          <details class="panel">
+            <summary><span class="panel-num">04</span> Social badges</summary>
+            <div class="panel-body">
+              <div class="field">
+                <label for="f-badge-style">Badge style</label>
+                <select id="f-badge-style" class="select" data-bind="badgeStyle" data-options="badgeStyles"></select>
+              </div>
+              <p class="hint">Enter a username or paste a profile link. Empty fields are skipped.</p>
+              <div class="grid-2" id="socials"></div>
+            </div>
+          </details>
+
+          <!-- About -->
+          <details class="panel">
+            <summary><span class="panel-num">05</span> About me</summary>
+            <div class="panel-body">
+              <div class="field">
+                <label for="f-about">Short bio <span class="optional">Markdown allowed</span></label>
+                <textarea id="f-about" rows="4" data-bind="about.text"></textarea>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="f-working">Currently working on <span class="optional">one per line</span></label>
+                  <textarea id="f-working" rows="3" data-bind="about.working" data-type="lines"></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-learning">Currently learning <span class="optional">one per line</span></label>
+                  <textarea id="f-learning" rows="3" data-bind="about.learning" data-type="lines"></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-askme">Ask me about <span class="optional">one per line</span></label>
+                  <textarea id="f-askme" rows="3" data-bind="about.askMe" data-type="lines"></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-funfact">Fun fact</label>
+                  <textarea id="f-funfact" rows="3" data-bind="about.funFact"></textarea>
+                </div>
+              </div>
+              <label class="check">
+                <input type="checkbox" data-bind="headingEmoji" />
+                Use emoji in section headings and bullets
+              </label>
+            </div>
+          </details>
+
+          <!-- Skills -->
+          <details class="panel">
+            <summary><span class="panel-num">06</span> Tech stack <span class="badge-count" id="skills-count" aria-live="polite"></span></summary>
+            <div class="panel-body">
+              <div class="skills-toolbar">
+                <div class="field grow">
+                  <label for="skill-search" class="sr-only">Filter skills</label>
+                  <input id="skill-search" type="search" placeholder="Filter skills…" />
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="skills-clear">Clear</button>
+              </div>
+              <div id="skills" class="skills" role="group" aria-label="Skills"></div>
+              <p class="hint">Icons appear in the order you pick them.</p>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="f-skills-theme">Icon theme</label>
+                  <select id="f-skills-theme" class="select" data-bind="skills.theme">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-skills-perline">Icons per row <output data-for="skills.perLine"></output></label>
+                  <input id="f-skills-perline" type="range" min="4" max="20" data-bind="skills.perLine" data-type="number" />
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Stats -->
+          <details class="panel">
+            <summary><span class="panel-num">07</span> GitHub stats</summary>
+            <div class="panel-body">
+              <div class="grid-2">
+                <label class="check"><input type="checkbox" data-bind="stats.stats" /> Stats card</label>
+                <label class="check"><input type="checkbox" data-bind="stats.streak" /> Streak card</label>
+                <label class="check"><input type="checkbox" data-bind="stats.topLangs" /> Top languages</label>
+                <label class="check"><input type="checkbox" data-bind="stats.views" /> Profile views counter</label>
+                <div class="field">
+                  <label for="f-stats-theme">Card theme</label>
+                  <select id="f-stats-theme" class="select" data-bind="stats.theme" data-options="statsThemes"></select>
+                </div>
+                <label class="check align-end"><input type="checkbox" data-bind="stats.hideBorder" /> Hide card border</label>
+              </div>
+              <details class="subpanel">
+                <summary>Self-hosted instances</summary>
+                <p class="hint">
+                  The public card services are shared and can be rate limited. If you deploy your own copy, put its address here.
+                </p>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="f-stats-origin">Readme stats URL</label>
+                    <input id="f-stats-origin" type="url" data-bind="stats.statsOrigin" placeholder="https://github-readme-stats.vercel.app" spellcheck="false" />
+                  </div>
+                  <div class="field">
+                    <label for="f-streak-origin">Streak stats URL</label>
+                    <input id="f-streak-origin" type="url" data-bind="stats.streakOrigin" placeholder="https://github-readme-streak-stats.herokuapp.com" spellcheck="false" />
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <!-- Projects -->
+          <details class="panel">
+            <summary><span class="panel-num">08</span> Featured projects</summary>
+            <div class="panel-body">
+              <ol id="projects" class="projects"></ol>
+              <button type="button" class="btn btn-ghost" id="project-add">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Add project
+              </button>
+            </div>
+          </details>
+
+          <!-- Footer -->
+          <details class="panel">
+            <summary><span class="panel-num">09</span> Footer</summary>
+            <div class="panel-body">
+              <label class="check"><input type="checkbox" data-bind="footer.wave" /> Footer wave in the banner colours</label>
+              <label class="check"><input type="checkbox" data-bind="footer.credit" /> Small “made with” link to this generator</label>
+            </div>
+          </details>
+        </form>
+      </section>
+
+      <section id="output" class="output" aria-label="Your README">
+        <div class="output-sticky">
+          <div class="output-head">
+            <div class="tabs" role="tablist" aria-label="Output view">
+              <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="true">Preview</button>
+              <button type="button" role="tab" id="tab-markdown" aria-controls="panel-markdown" aria-selected="false" tabindex="-1">Markdown</button>
+            </div>
+            <button type="button" class="icon-btn" id="preview-theme" aria-pressed="false" title="Toggle preview between GitHub dark and light">
+              <span class="sr-only">Preview in GitHub light mode</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" /></svg>
+            </button>
+          </div>
+
+          <div class="output-actions">
+            <button type="button" class="btn btn-primary" id="copy">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+              Copy
+            </button>
+            <button type="button" class="btn btn-ghost" id="download">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Download
+            </button>
+            <button type="button" class="btn btn-ghost" id="share">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
+              Share
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+          </div>
+
+          <div class="output-frame">
+            <article id="panel-preview" class="markdown-body" role="tabpanel" aria-labelledby="tab-preview" tabindex="0"></article>
+            <div id="panel-markdown" class="code-panel" role="tabpanel" aria-labelledby="tab-markdown" tabindex="0" hidden>
+              <pre><code id="markdown-code"></code></pre>
+            </div>
+          </div>
+
+          <p class="hint output-hint">
+            <strong>How to use it:</strong> create a public repository named exactly like your GitHub username, add a
+            <code>README.md</code>, paste, commit. It shows up on your profile right away.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <a class="jump-preview" href="#output">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
+      Preview
+    </a>
+
+    <footer class="site-footer">
+      <p>
+        Built by <a href="https://www.asimsaleem.dev" rel="noopener">Muhammad Asim Saleem</a>
+        · <a href="https://github.com/asimcreative/github-profile-readme-generator" rel="noopener">Source on GitHub</a>
+        · MIT licensed
+      </p>
+      <p class="muted">
+        Images are served by capsule-render, readme-typing-svg, shields.io, skillicons.dev, github-readme-stats and
+        github-readme-streak-stats. Your data never leaves the browser.
+      </p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-text"></span>
+      <button type="button" class="toast-action" id="toast-action" hidden>Undo</button>
+    </div>
+
+    <noscript>
+      <p class="noscript">This generator needs JavaScript to build your README.</p>
+    </noscript>
+  </body>
+</html>
