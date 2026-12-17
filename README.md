@@ -16,10 +16,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/asimcreative/github-profile-readme-generator/actions/workflows/ci.yml"><img src="https://github.com/asimcreative/github-profile-readme-generator/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/license-MIT-00a67d?style=flat-square" alt="MIT license" />
   <img src="https://img.shields.io/badge/build_step-none-00a67d?style=flat-square" alt="No build step" />
   <img src="https://img.shields.io/badge/dependencies-0-00a67d?style=flat-square" alt="Zero runtime dependencies" />
-  <img src="https://img.shields.io/badge/tests-node%3Atest-00a67d?style=flat-square" alt="Tested with node:test" />
 </p>
 
 <p align="center">
