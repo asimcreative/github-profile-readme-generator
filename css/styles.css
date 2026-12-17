@@ -226,9 +226,8 @@ code {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 24px;
-  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 clamp(12px, 3vw, 32px) 40px;
+  padding: 0 clamp(16px, 3vw, 48px) 40px;
   align-items: start;
 }
 
@@ -1092,6 +1091,47 @@ input[type='color']::-webkit-color-swatch {
     opacity: 0;
     transform: translate(-50%, 10px);
   }
+}
+
+/* ---------- About and FAQ ---------- */
+
+.info {
+  padding: clamp(16px, 4vw, 40px) clamp(16px, 3vw, 48px) clamp(32px, 5vw, 56px);
+}
+
+.info h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
+
+.faq-about {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+
+.faq-item {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.faq-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.93rem;
 }
 
 /* ---------- Footer ---------- */

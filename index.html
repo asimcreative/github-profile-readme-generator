@@ -3,11 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GitHub Profile README Generator: banners, badges, skill icons and stats</title>
-    <meta
-      name="description"
-      content="Build a beautiful GitHub profile README in minutes. Animated banner, typing intro, social badges, skill icons, stats cards and a featured projects table, with a live preview. Free, open source, no sign-up."
-    />
+    <title>GitHub Profile README Generator: Free, with Live Preview</title>
+    <meta name="description" content="Free GitHub profile README generator: animated banner, typing intro, social badges, skill icons and stats cards with a live preview. No sign-up." />
     <meta name="author" content="Muhammad Asim Saleem" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)" />
@@ -16,14 +13,95 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GitHub Profile README Generator" />
-    <meta
-      property="og:description"
-      content="Banners, typing SVG, badges, skill icons and stats cards with a live preview. Copy or download your README.md."
-    />
+    <meta property="og:title" content="GitHub Profile README Generator: Free, with Live Preview" />
+    <meta property="og:description" content="Free GitHub profile README generator: animated banner, typing intro, social badges, skill icons and stats cards with a live preview. No sign-up." />
     <meta property="og:url" content="https://asimcreative.github.io/github-profile-readme-generator/" />
     <meta property="og:image" content="https://asimcreative.github.io/github-profile-readme-generator/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GitHub Profile README Generator social preview" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GitHub Profile README Generator: Free, with Live Preview" />
+    <meta name="twitter:description" content="Free GitHub profile README generator: animated banner, typing intro, social badges, skill icons and stats cards with a live preview. No sign-up." />
+    <meta name="twitter:image" content="https://asimcreative.github.io/github-profile-readme-generator/assets/og-image.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GitHub Profile README Generator",
+      "url": "https://asimcreative.github.io/github-profile-readme-generator/",
+      "description": "Free GitHub profile README generator: animated banner, typing intro, social badges, skill icons and stats cards with a live preview. No sign-up.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://asimcreative.github.io/github-profile-readme-generator/assets/og-image.png",
+      "codeRepository": "https://github.com/asimcreative/github-profile-readme-generator",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Asim Saleem",
+        "url": "https://www.asimsaleem.dev",
+        "sameAs": [
+          "https://github.com/asimcreative",
+          "https://www.linkedin.com/in/asimcreative"
+        ]
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this GitHub profile README generator free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is free and open source under the MIT license, with no sign-up and no account. It is a single static page, and your form is autosaved in your own browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add the README to my GitHub profile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Create a public repository named exactly like your GitHub username, for example octocat/octocat. Add a README.md, paste the Markdown from this page (or upload the downloaded file) and commit. It shows up on your profile right away."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I add to my profile README?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A capsule-render banner, a typing SVG intro, 22 social platforms as shields.io badges, an about me section, 75 skillicons.dev tech stack icons, GitHub stats, top languages and streak cards, a profile views counter, a featured projects table and a matching footer wave."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are my GitHub stats cards not showing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The stats and streak cards are images from the public github-readme-stats and github-readme-streak-stats services, which can be rate limited or briefly down. Check that your GitHub username is filled in, or point the cards at your own self-hosted instances in the GitHub stats section."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The form is never sent to a server: it is saved in your browser, and share links keep it in the # part of the URL. The preview does load the banner, badge, icon and stats images from their public services, so those image addresses, which include details such as your username and colours, reach those services."
+          }
+        }
+      ]
+    }
+    </script>
 
     <script>
       // Apply the saved or system theme before first paint to avoid a flash.
@@ -80,10 +158,10 @@
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Make your GitHub profile <span class="grad">stand out</span>.</h1>
+      <h1 id="hero-title">GitHub Profile README <span class="grad">Generator</span></h1>
       <p>
-        Fill in the form, watch the README update live, then copy it into your
-        <code>username/username</code> repository. Everything runs in your browser.
+        Make your GitHub profile stand out with a free profile README generator. Fill in the form, watch the README
+        update live, then copy it into your <code>username/username</code> repository. No sign-up, nothing to install.
       </p>
     </section>
 
@@ -392,6 +470,33 @@
       </section>
     </main>
 
+    <section class="info" aria-labelledby="faq-title">
+      <h2 id="faq-title">About this tool and FAQ</h2>
+      <p class="faq-about">GitHub Profile README Generator is a free, open-source web tool by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. It builds the Markdown for your <code>username/username</code> repository from a form, using free image services such as capsule-render, readme-typing-svg, shields.io, skillicons.dev and github-readme-stats, and shows a GitHub-style preview as you type.</p>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Is this GitHub profile README generator free?</h3>
+          <p>Yes. It is free and open source under the MIT license, with no sign-up and no account. It is a single static page, and your form is autosaved in your own browser.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I add the README to my GitHub profile?</h3>
+          <p>Create a public repository named exactly like your GitHub username, for example <code>octocat/octocat</code>. Add a <code>README.md</code>, paste the Markdown from this page (or upload the downloaded file) and commit. It shows up on your profile right away.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What can I add to my profile README?</h3>
+          <p>A capsule-render banner, a typing SVG intro, 22 social platforms as shields.io badges, an about me section, 75 skillicons.dev tech stack icons, GitHub stats, top languages and streak cards, a profile views counter, a featured projects table and a matching footer wave.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why are my GitHub stats cards not showing?</h3>
+          <p>The stats and streak cards are images from the public github-readme-stats and github-readme-streak-stats services, which can be rate limited or briefly down. Check that your GitHub username is filled in, or point the cards at your own self-hosted instances in the GitHub stats section.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my data sent anywhere?</h3>
+          <p>The form is never sent to a server: it is saved in your browser, and share links keep it in the <code>#</code> part of the URL. The preview does load the banner, badge, icon and stats images from their public services, so those image addresses, which include details such as your username and colours, reach those services.</p>
+        </div>
+      </div>
+    </section>
+
     <a class="jump-preview" href="#output">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
       Preview
@@ -405,7 +510,7 @@
       </p>
       <p class="muted">
         Images are served by capsule-render, readme-typing-svg, shields.io, skillicons.dev, github-readme-stats and
-        github-readme-streak-stats. Your data never leaves the browser.
+        github-readme-streak-stats. Your form data stays in your browser.
       </p>
     </footer>
 
