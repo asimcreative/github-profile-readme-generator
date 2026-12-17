@@ -1,9 +1,6 @@
-<h1 align="center">GitHub Profile README Generator</h1>
+<h1 align="center">GitHub Profile README Generator: free online profile README maker with live preview</h1>
 
-<p align="center">
-  Build a GitHub profile README that people actually stop and read.<br />
-  Animated banner, typing intro, social badges, skill icons, stats cards and a featured projects table, with a live preview.
-</p>
+<p align="center">GitHub Profile README Generator is a free, open-source web tool for developers that builds a GitHub profile README people actually stop and read: animated banner, typing intro, social badges, skill icons, stats cards and a featured projects table, with a live preview. Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.</p>
 
 <p align="center">
   <a href="https://asimcreative.github.io/github-profile-readme-generator/"><strong>Open the live demo</strong></a>
@@ -147,6 +144,28 @@ npm test
 ```
 
 They cover URL encoding for every service, Markdown escaping, the renderer and link safety, state normalisation, presets and share-link round trips.
+
+## FAQ
+
+### Is this GitHub profile README generator free?
+
+Yes. It is free and open source under the MIT license, with no sign-up and no account. It is a single static page, and your form is autosaved in your own browser.
+
+### How do I add the README to my GitHub profile?
+
+Create a public repository named exactly like your GitHub username, for example `octocat/octocat`, add a `README.md`, paste the Markdown (or upload the downloaded file) and commit. See [Putting the README on your profile](#putting-the-readme-on-your-profile).
+
+### Why are my GitHub stats cards not showing?
+
+The stats and streak cards are images from the public github-readme-stats and github-readme-streak-stats services, which can be rate limited or briefly down. Check that your GitHub username is filled in, or point the cards at your own self-hosted instances in the GitHub stats section.
+
+### Is my data sent anywhere?
+
+The form is never sent to a server: it is saved in `localStorage`, and share links keep it in the URL hash. The preview does load the banner, badge, icon and stats images from their public services, so those image URLs, which include details such as your username and colours, reach those services.
+
+### Can I host my own copy?
+
+Yes. It is a folder of static files with no build step, so GitHub Pages, Netlify, Vercel or Cloudflare Pages all work. See [Deploy your own copy](#deploy-your-own-copy).
 
 ## Contributing
 
