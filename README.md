@@ -160,14 +160,7 @@ Issues and pull requests are welcome.
 
 ## Credits
 
-This tool builds URLs for these excellent free services. Please star them too:
-[capsule-render](https://github.com/kyechan99/capsule-render),
-[readme-typing-svg](https://github.com/DenverCoder1/readme-typing-svg),
-[shields.io](https://github.com/badges/shields),
-[skill-icons](https://github.com/tandpfun/skill-icons),
-[github-readme-stats](https://github.com/anuraghazra/github-readme-stats),
-[github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) and
-[github-profile-views-counter](https://github.com/antonkomarev/github-profile-views-counter).
+This tool builds URLs for these excellent free services. Please star them too: [capsule-render](https://github.com/kyechan99/capsule-render), [readme-typing-svg](https://github.com/DenverCoder1/readme-typing-svg), [shields.io](https://github.com/badges/shields), [skill-icons](https://github.com/tandpfun/skill-icons), [github-readme-stats](https://github.com/anuraghazra/github-readme-stats), [github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) and [github-profile-views-counter](https://github.com/antonkomarev/github-profile-views-counter).
 
 ## License
 
