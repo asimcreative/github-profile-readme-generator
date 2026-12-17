@@ -30,7 +30,7 @@
 Most profile README generators either dump a wall of badges or lock you into one layout. This one keeps things simple:
 
 - **What you see is what GitHub shows.** The preview is styled like GitHub's own Markdown, in dark or light mode.
-- **Nothing to install, nothing to sign up for.** It is a single static page. Your data stays in your browser.
+- **Nothing to install, nothing to sign up for.** It is a single static page. Your form data stays in your browser; preview images such as stats cards load from their own services.
 - **Share a setup with one link.** The whole form is compressed into the URL hash, so a link restores it exactly.
 - **Tidy output.** Empty sections are skipped and user text is escaped, so the README you paste is clean and safe.
 
