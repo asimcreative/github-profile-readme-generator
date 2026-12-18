@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultState, normalizeState, presetState, PRESETS, getPath, setPath } from '../js/lib/state.js';
-import { encodeState, decodeState, bytesToBase64Url, base64UrlToBytes, loadSaved, saveState, STORAGE_KEY } from '../js/lib/share.js';
+import { encodeState, decodeState, bytesToBase64Url, base64UrlToBytes, loadSaved, saveState, readLimited, STORAGE_KEY } from '../js/lib/share.js';
 import { buildReadme } from '../js/lib/markdown.js';
 
 test('normalizeState of garbage gives the defaults', () => {
@@ -110,6 +110,35 @@ test('decodeState accepts the plain j= form and rejects junk', async () => {
   assert.equal(await decodeState('#section-anchor'), null);
   assert.equal(await decodeState('c=not-really-deflate'), null);
   assert.equal(await decodeState('j=@@@'), null);
+});
+
+test('decodeState rejects a small hash that inflates past the size limit', async () => {
+  // About 10 MB of JSON whitespace compresses to a hash well under the length limit.
+  const json = new TextEncoder().encode(`{"profile":{"name":"Big"}${' '.repeat(10_000_000)}}`);
+  const deflated = new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+  const hash = `c=${bytesToBase64Url(deflated)}`;
+  assert.ok(hash.length < 40_000, `hash is ${hash.length} characters`);
+  assert.equal(await decodeState(hash), null);
+});
+
+test('readLimited stops reading an endless stream once it passes the limit', async () => {
+  let pulls = 0;
+  let cancelled = false;
+  const endless = new ReadableStream({
+    pull(controller) {
+      pulls += 1;
+      controller.enqueue(new Uint8Array(1024));
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  assert.equal(await readLimited(endless, 10_000), null);
+  assert.ok(cancelled, 'the stream is cancelled');
+  assert.ok(pulls < 20, `read ${pulls} chunks`);
+
+  const small = new Blob([new Uint8Array([1, 2, 3]), new Uint8Array([4, 5])]).stream();
+  assert.deepEqual(await readLimited(small, 5), new Uint8Array([1, 2, 3, 4, 5]));
 });
 
 test('loadSaved / saveState use the given storage and survive bad data', () => {

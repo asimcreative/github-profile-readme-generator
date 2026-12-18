@@ -65,6 +65,36 @@ export async function encodeState(state) {
 const MAX_DECODED_BYTES = 200_000;
 
 /**
+ * Read a byte stream, giving up as soon as it grows past `limit` bytes, so a
+ * small hash that inflates to megabytes is never held in memory in full.
+ * @param {ReadableStream<Uint8Array>} stream
+ * @param {number} limit
+ * @returns {Promise<Uint8Array|null>} the bytes, or null when over the limit
+ */
+export async function readLimited(stream, limit) {
+  const reader = stream.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > limit) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return bytes;
+}
+
+/**
  * Decode a URL hash (with or without "#") back into a normalised state.
  * Returns null when the hash holds no state or cannot be read.
  * @param {string} hash
@@ -78,7 +108,9 @@ export async function decodeState(hash) {
     let bytes = base64UrlToBytes(match[2]);
     if (match[1] === 'c') {
       if (!canCompress()) return null;
-      bytes = await pipeThrough(bytes, new DecompressionStream('deflate-raw'));
+      const inflated = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      bytes = await readLimited(inflated, MAX_DECODED_BYTES);
+      if (!bytes) return null;
     }
     if (bytes.length > MAX_DECODED_BYTES) return null;
     return normalizeState(JSON.parse(new TextDecoder().decode(bytes)));
