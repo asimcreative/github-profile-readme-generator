@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+
+- Share links: compressed `#c=` hashes are now inflated as a stream and dropped as soon as they pass the 200 kB limit. Before, the whole payload was inflated in memory first and only then checked, so a short crafted link could still make the page allocate tens of megabytes.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
