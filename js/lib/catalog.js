@@ -159,6 +159,27 @@ export const SOCIALS = [
 export const SOCIAL_BY_ID = Object.fromEntries(SOCIALS.map((s) => [s.id, s]));
 
 /**
+ * A link copied from the address bar of the site itself, cleaned up: tracking
+ * parameters go, the path stays, so company pages and channel ids keep working.
+ * Returns "" when the value is not a link to that site.
+ */
+function pastedProfileUrl(social, raw) {
+  const site = new URL(social.url.replace('{v}', ''));
+  const bareHost = (host) => host.toLowerCase().replace(/^(?:www|m)\./, '');
+  let url;
+  try {
+    url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    return '';
+  }
+  const path = url.pathname.replace(/\/+$/, '');
+  if (bareHost(url.host) !== bareHost(site.host) || !path) return '';
+  // Facebook profiles without a user name are the one case where the query is the address.
+  const id = path === '/profile.php' ? url.searchParams.get('id') : '';
+  return `${site.origin}${path}${id ? `?id=${encodeURIComponent(id)}` : ''}`;
+}
+
+/**
  * Turn a social handle into a profile URL. Returns "" for anything that
  * cannot be made into a safe http(s) link.
  *
@@ -180,8 +201,12 @@ export function socialProfileUrl(social, value) {
     }
   }
 
-  // Accept a pasted profile URL and keep just the handle part.
+  const pasted = pastedProfileUrl(social, raw);
+  if (pasted) return pasted;
+
+  // A link to another host (twitter.com for X): keep just the handle part.
   const handle = raw
+    .replace(/^(https?:\/\/[^?#]*)[?#].*$/i, '$1')
     .replace(/^https?:\/\/[^/]+\/(?:in\/|u\/|users\/|user\/|freelancers\/)?@?/i, '')
     .replace(/^@/, '')
     .replace(/\/+$/, '');

@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Picking more than 20 skills no longer loses the rest. The icons past the 20th were in the preview, but disappeared after a page reload and from share links.
+- Social links pasted from the address bar now work with tracking parameters (`?originalSubdomain=pk`, `?s=20`), without `https://`, and for LinkedIn company pages, YouTube channel ids and numeric Facebook profiles. Before, those badges linked to addresses that do not exist, such as `linkedin.com/in/someone/%3ForiginalSubdomain%3Dpk`.
 
 ## [1.0.0] - 2026-12-16
 
