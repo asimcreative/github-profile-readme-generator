@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-21
 
 ### Security
 
@@ -30,4 +30,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Allow-list HTML sanitiser and safe Markdown renderer for the preview, with no third-party code.
 - `node:test` suites for URL builders, Markdown builder, renderer, sanitiser rules, catalogues, state and sharing.
 
+[1.0.1]: https://github.com/asimcreative/github-profile-readme-generator/releases/tag/v1.0.1
 [1.0.0]: https://github.com/asimcreative/github-profile-readme-generator/releases/tag/v1.0.0

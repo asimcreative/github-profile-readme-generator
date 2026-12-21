@@ -1,6 +1,6 @@
 {
   "name": "github-profile-readme-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Build a beautiful GitHub profile README in your browser. Banners, typing SVG, badges, skill icons, stats cards and a live preview. No build step, no sign-up.",
   "type": "module",
