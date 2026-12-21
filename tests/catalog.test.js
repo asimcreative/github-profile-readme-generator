@@ -31,6 +31,20 @@ test('socialProfileUrl accepts pasted profile URLs', () => {
   assert.equal(socialProfileUrl(SOCIAL_BY_ID.github, 'https://github.com/octocat'), 'https://github.com/octocat');
 });
 
+test('socialProfileUrl cleans up links copied from the address bar', () => {
+  const cases = [
+    ['linkedin', 'https://www.linkedin.com/in/someone/?originalSubdomain=pk', 'https://www.linkedin.com/in/someone'],
+    ['linkedin', 'linkedin.com/in/someone', 'https://www.linkedin.com/in/someone'],
+    ['linkedin', 'https://www.linkedin.com/company/acme/', 'https://www.linkedin.com/company/acme'],
+    ['x', 'https://x.com/handle?s=20', 'https://x.com/handle'],
+    ['x', 'https://twitter.com/handle?s=20', 'https://x.com/handle'],
+    ['youtube', 'https://www.youtube.com/channel/UC123', 'https://www.youtube.com/channel/UC123'],
+    ['youtube', 'https://m.youtube.com/@name#about', 'https://www.youtube.com/@name'],
+    ['facebook', 'https://www.facebook.com/profile.php?id=1000&ref=x', 'https://www.facebook.com/profile.php?id=1000'],
+  ];
+  for (const [id, input, expected] of cases) assert.equal(socialProfileUrl(SOCIAL_BY_ID[id], input), expected, input);
+});
+
 test('socialProfileUrl encodes odd characters in handles', () => {
   assert.equal(socialProfileUrl(SOCIAL_BY_ID.github, 'a b"<x>'), 'https://github.com/a%20b%22%3Cx%3E');
 });
