@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Share links: compressed `#c=` hashes are now inflated as a stream and dropped as soon as they pass the 200 kB limit. Before, the whole payload was inflated in memory first and only then checked, so a short crafted link could still make the page allocate tens of megabytes.
 
+### Fixed
+
+- Picking more than 20 skills no longer loses the rest. The icons past the 20th were in the preview, but disappeared after a page reload and from share links.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

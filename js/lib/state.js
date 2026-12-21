@@ -197,6 +197,8 @@ export function presetState(id) {
 
 const MAX_TEXT = 2000;
 const MAX_LIST = 20;
+/** Skill icons get their own, higher limit: the catalogue alone has more than MAX_LIST. */
+const MAX_SKILLS = 200;
 const MAX_PROJECTS = 12;
 
 function str(value, fallback = '', max = 300) {
@@ -213,10 +215,10 @@ function num(value, fallback) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-function list(value, fallback) {
+function list(value, fallback, max = MAX_LIST) {
   if (value === undefined || value === null) return fallback;
   const arr = Array.isArray(value) ? value : String(value).split(/\r?\n/);
-  return arr.map((v) => str(v, '', 200)).slice(0, MAX_LIST);
+  return arr.map((v) => str(v, '', 200)).slice(0, max);
 }
 
 function pick(value, allowed, fallback) {
@@ -296,7 +298,7 @@ export function normalizeState(input) {
       funFact: str(about.funFact, d.about.funFact, 200),
     },
     skills: {
-      ids: list(skills.ids, d.skills.ids).filter((id) => /^[a-z0-9]{1,24}$/.test(id)),
+      ids: list(skills.ids, d.skills.ids, MAX_SKILLS).filter((id) => /^[a-z0-9]{1,24}$/.test(id)),
       theme: pick(skills.theme, ['dark', 'light'], d.skills.theme),
       perLine: num(skills.perLine, d.skills.perLine),
     },
