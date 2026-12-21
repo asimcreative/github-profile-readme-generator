@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { defaultState, normalizeState, presetState, PRESETS, getPath, setPath } from '../js/lib/state.js';
 import { encodeState, decodeState, bytesToBase64Url, base64UrlToBytes, loadSaved, saveState, readLimited, STORAGE_KEY } from '../js/lib/share.js';
 import { buildReadme } from '../js/lib/markdown.js';
+import { SKILL_IDS } from '../js/lib/catalog.js';
 
 test('normalizeState of garbage gives the defaults', () => {
   assert.deepEqual(normalizeState(null), defaultState());
@@ -68,6 +69,14 @@ test('every preset builds a non-empty README', () => {
     assert.ok(md.length > 100, id);
     assert.ok(md.includes('<h1 align="center">'), id);
   }
+});
+
+test('every skill in the catalogue survives saving and sharing', async () => {
+  const s = defaultState();
+  s.skills.ids = [...SKILL_IDS];
+  assert.ok(s.skills.ids.length > 20);
+  assert.deepEqual(normalizeState(s).skills.ids, [...SKILL_IDS]);
+  assert.deepEqual((await decodeState(await encodeState(s))).skills.ids, [...SKILL_IDS]);
 });
 
 test('getPath / setPath work on nested keys without mutating', () => {
