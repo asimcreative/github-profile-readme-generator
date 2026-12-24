@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Preview: a heading that ends in a `#` that belongs to the word, such as `## I code in C#` or `# F#`, lost the `#` in the preview. Only a closing run of `#` after a space (`## Title ##`) is dropped now, as on GitHub.
+
 ## [1.0.1] - 2026-12-21
 
 ### Security
