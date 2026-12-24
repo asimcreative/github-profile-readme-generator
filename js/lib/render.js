@@ -75,7 +75,8 @@ export function renderInline(text) {
 /* ------------------------------------------------------------------ */
 
 const RE = {
-  heading: /^(#{1,6})\s+(.*?)\s*#*\s*$/,
+  // A closing run of # only counts when a space comes before it, so "C#" keeps its #.
+  heading: /^(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/,
   hr: /^\s{0,3}([-*_])(\s*\1){2,}\s*$/,
   ul: /^\s{0,3}[-*+]\s+(.*)$/,
   ol: /^\s{0,3}\d{1,9}[.)]\s+(.*)$/,

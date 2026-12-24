@@ -43,6 +43,13 @@ test('splitRow respects escaped pipes', () => {
   assert.deepEqual(splitRow('a|b'), ['a', 'b']);
 });
 
+test('a heading keeps a trailing # that is part of a word, and drops a closing run after a space', () => {
+  assert.equal(markdownToHtml('## I code in C#'), '<h2>I code in C#</h2>');
+  assert.equal(markdownToHtml('# F#'), '<h1>F#</h1>');
+  assert.equal(markdownToHtml('## Title ##'), '<h2>Title</h2>');
+  assert.equal(markdownToHtml('### Title   ###   '), '<h3>Title</h3>');
+});
+
 test('markdownToHtml renders headings, lists, rules and paragraphs', () => {
   const html = markdownToHtml('# Title\n\nSome *text*\ncontinues\n\n- one\n- two\n\n1. first\n2. second\n\n---');
   assert.equal(
